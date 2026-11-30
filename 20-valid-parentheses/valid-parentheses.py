@@ -1,14 +1,21 @@
 class Solution:
     def isValid(self, s: str) -> bool:
+        close_to_open = {
+            ')' : '(',
+            '}' : '{',
+            ']' : '['
+        }
         stack = []
-        mapping = {")":"(", "}":"{", "]":"["}
 
-        for char in s:
-            if char in mapping.values():
-                stack.append(char)
-            elif char in mapping.keys():
-                if not stack or mapping[char] != stack.pop():
+        for i in s:
+            if i in close_to_open:
+                if not stack:
                     return False
-        
-        return not stack
-        
+                top = stack.pop()
+                if close_to_open[i] != top:
+                    return False
+            else:
+                stack.append(i)
+        if stack:
+            return False
+        return True
