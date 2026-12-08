@@ -1,13 +1,14 @@
 class Solution:
     def minAddToMakeValid(self, s: str) -> int:
-        open = 0
-        add = 0
-        for c in s:
-            if c == '(':
-                open += 1
+        need = 0
+        stack = []
+        for i in s:
+            if i == '(':
+                stack.append(i)
             else:
-                if open > 0:
-                    open -= 1
+                if not stack:
+                    need+=1
                 else:
-                    add += 1
-        return add + open
+                    top = stack.pop()
+        return len(stack)+need
+        
